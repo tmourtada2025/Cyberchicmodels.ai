@@ -7,7 +7,12 @@ type CampaignsProps =
   | { status: 'error' }
   | { status: 'ready'; campaigns: HomeCampaign[] }
 
+// With no published client campaigns the whole section (heading, text, empty state) is left out; it
+// comes back by itself once one is published. While loading it shows the skeleton, so the usual case
+// (campaigns present) doesn't shift anything.
 export function Campaigns(props: CampaignsProps) {
+  if (props.status === 'ready' && props.campaigns.length === 0) return null
+
   return (
     <section className="section" id="campaigns">
       <div className="container">
@@ -41,10 +46,6 @@ function CampaignsBody(props: CampaignsProps) {
   }
 
   const { campaigns } = props
-
-  if (campaigns.length === 0) {
-    return <EmptyState title="No published campaigns yet">Campaigns appear here as each one is published.</EmptyState>
-  }
 
   return (
     <div className={`cams cams-${campaigns.length}`}>
