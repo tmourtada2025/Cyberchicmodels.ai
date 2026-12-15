@@ -67,7 +67,7 @@ export function FilmLightbox({ src, poster, label, videoRef, onClose }: FilmLigh
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="film-lightbox-frame is-wide">
+      <div className="film-lightbox-frame">
         <video ref={videoRef} src={src} poster={poster} controls playsInline preload="auto" disablePictureInPicture />
       </div>
       <button type="button" className="film-lightbox-close" ref={closeButton} onClick={onClose} aria-label="Close">
